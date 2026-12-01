@@ -1,88 +1,87 @@
-/* projects.js — category filter for the project list.
- * Progressive enhancement: without this script every project is visible,
- * grouped under its category heading. */
+/* projects.js — keep each filtered category under one heading. */
 (function () {
   "use strict";
-  var bar = document.getElementById("filters");
+  const bar = document.getElementById("filters");
   if (!bar) return;
-  var groups = Array.prototype.slice.call(document.querySelectorAll(".cat-group"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-cat]"));
-  var cats = [];
-  groups.forEach(function (g) {
-    var id = g.getAttribute("data-group");
-    if (id && id !== "featured") cats.push({ id: id, label: g.getAttribute("data-label") });
-  });
 
-  function count(id) {
-    return cards.filter(function (c) { return id === "all" || c.getAttribute("data-cat") === id; }).length;
+  const filterBar = bar.closest(".filter-bar");
+  const main = filterBar.closest("main");
+  const groups = [...document.querySelectorAll(".cat-group")];
+  const featuredGrid = document.querySelector('[data-group="featured"] .pgrid');
+  const featuredCards = [...featuredGrid.children];
+  const buttons = new Map();
+
+  function updateFade() {
+    filterBar.classList.toggle("can-scroll-forward", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 1);
   }
 
-  var buttons = [];
-  function add(id, label) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip";
-    b.setAttribute("data-filter", id);
-    b.setAttribute("aria-pressed", "false");
-    b.innerHTML = "";
-    b.appendChild(document.createTextNode(label));
-    var c = document.createElement("span");
-    c.className = "c";
-    c.textContent = count(id);
-    b.appendChild(c);
-    b.addEventListener("click", function () { apply(id); });
-    bar.appendChild(b);
-    buttons.push(b);
+  function showSelectedChip(button) {
+    if (bar.scrollWidth <= bar.clientWidth) return;
+    const row = bar.getBoundingClientRect();
+    const chip = button.getBoundingClientRect();
+    if (chip.left < row.left + 6 || chip.right > row.right - 24) {
+      bar.scrollBy({ left: (chip.left + chip.right - row.left - row.right) / 2, behavior: "instant" });
+    }
   }
 
-  var details = Array.prototype.slice.call(document.querySelectorAll("details.more-tools"));
-  function apply(id) {
-    cards.forEach(function (c) { c.hidden = !(id === "all" || c.getAttribute("data-cat") === id); });
-    groups.forEach(function (g) {
-      g.hidden = !g.querySelector("[data-cat]:not([hidden])");
+  function syncFilterBar() {
+    main.style.setProperty("--filter-offset", (filterBar.getBoundingClientRect().height + 12) + "px");
+    updateFade();
+  }
+
+  function addFilter(id, label, group) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      const wasSticky = filterBar.getBoundingClientRect().top <= 0;
+      apply(id, group);
+      if (wasSticky) (group || groups[0]).scrollIntoView({ behavior: "instant" });
     });
-    // a filtered view should show its matches, so open a collapsed list that holds some
-    if (id !== "all") details.forEach(function (d) { if (d.querySelector("[data-cat]:not([hidden])")) d.open = true; });
-    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === id)); });
+    buttons.set(id, button);
+    bar.append(button);
   }
 
-  add("all", "全部");
-  cats.forEach(function (c) { add(c.id, c.label); });
+  function apply(id, group) {
+    if (featuredCards.some(card => card.parentElement !== featuredGrid)) {
+      featuredGrid.append(...featuredCards);
+    }
+    if (group && id !== "featured") {
+      const matches = featuredCards.filter(card => card.dataset.cat === id);
+      group.querySelector(".pgrid").prepend(...matches);
+    }
+    groups.forEach(section => { section.hidden = Boolean(group && section !== group); });
+    buttons.forEach((button, key) => button.setAttribute("aria-pressed", String(key === id)));
+    showSelectedChip(buttons.get(id));
+    syncFilterBar();
+  }
+
+  addFilter("all", "全部");
+  groups.forEach(group => addFilter(group.dataset.group, group.querySelector("h2").textContent, group));
   apply("all");
+  bar.addEventListener("scroll", updateFade, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(syncFilterBar).observe(filterBar);
+  else window.addEventListener("resize", syncFilterBar);
 
-  // a deep link to a category or card should never land on a hidden one
-  function fromHash(scroll) {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (!el) return;
-    if (el.closest("[hidden]")) apply("all");
-    var d = el.closest("details");
-    if (d) d.open = true;
-    if (scroll) el.scrollIntoView();
+  function fromHash() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !target.closest("[hidden]")) return;
+    apply("all");
+    target.scrollIntoView({ behavior: "instant" });
   }
-  window.addEventListener("hashchange", function () { fromHash(false); });
-  fromHash(false);
-})();
+  window.addEventListener("hashchange", fromHash);
 
-/* V2X clip: plays (muted, looping) while visible, unless reduced motion is on.
- * Native controls stay, and a pause by the viewer is respected until they press play again. */
-(function () {
-  "use strict";
-  var clips = document.querySelectorAll(".clip video");
-  if (!clips.length) return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) return;
-  Array.prototype.forEach.call(clips, function (v) {
-    var byScript = false, userPaused = false;
-    v.preload = "metadata";
-    v.addEventListener("pause", function () { if (!byScript && !v.ended) userPaused = true; byScript = false; });
-    v.addEventListener("play", function () { userPaused = false; });
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { if (!userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
-        else if (!v.paused) { byScript = true; v.pause(); }
-      });
-    }, { threshold: 0.35 }).observe(v);
-  });
+  const player = document.querySelector(".v2x-player");
+  if (player) {
+    const video = player.querySelector("video");
+    const playButton = player.querySelector("button");
+    playButton.hidden = false;
+    playButton.addEventListener("click", () => video.play().catch(() => {}));
+    video.addEventListener("playing", () => {
+      const handOffFocus = document.activeElement === playButton;
+      playButton.hidden = true;
+      if (handOffFocus) video.focus({ preventScroll: true });
+    }, { once: true });
+  }
 })();

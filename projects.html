@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>專案｜賀震</title>
-<meta name="description" content="賀震的專案：AI 與研究、iOS／Mac App、後端與自架服務、系統與工具、競賽與課程專案。">
+<meta name="description" content="賀震的專案，包含 3D 路口模擬、硬體與 3D 建模、AI／研究、iOS／Mac App 和公司內部系統。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="專案｜賀震">
-<meta property="og:description" content="賀震的專案：AI 與研究、iOS／Mac App、後端與自架服務、系統與工具、競賽與課程專案。">
+<meta property="og:description" content="賀震的專案，包含 3D 路口模擬、硬體與 3D 建模、AI／研究、iOS／Mac App 和公司內部系統。">
 <meta property="og:url" content="https://hezhen0816.github.io/portfolio/projects.html">
 <meta property="og:image" content="https://hezhen0816.github.io/portfolio/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,103 +37,150 @@
 </header>
 <main id="main">
 <div class="wrap page-head">
-  <h1>做過的專案</h1>
-  <p class="lead">共 24 項，依性質分成五類。前三個有詳細頁，寫了架構、量測結果，以及目前還做不到的地方。commit 數為 2026-11 的快照。</p>
-  <p class="lead disclosure">以 Claude Code、Codex 等 AI 代理協作開發：需求、架構與技術選擇、實驗設計與結果判讀由本人與 AI 討論後決定，程式碼主要由 AI 撰寫。</p>
+  <h1>專案</h1>
+  <p class="collaboration">這些軟體專案大多是和 Claude Code、Codex 等 AI 代理一起做的。程式碼主要由 AI 撰寫，需求、架構、技術選擇、實驗怎麼做和結果怎麼解讀，由我和 AI 討論後決定，並由我驗收。Inventor 建模和硬體組裝是我自己動手做的。</p>
 </div>
 <div class="filter-bar"><div class="wrap"><div class="filters" id="filters" role="group" aria-label="依類別篩選專案"></div></div></div>
 
-<section class="section cat-group" data-group="featured" data-label="" aria-labelledby="h-featured">
+<section class="section cat-group" data-group="featured" id="cat-featured" aria-labelledby="h-featured">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-featured">主要專案</h2><p class="note">架構・量測・限制</p></div>
+    <div class="sec-head"><h2 id="h-featured">精選作品</h2></div>
     <div class="pgrid tri">
-      <article class="card" data-cat="ai">
-        <p class="note kind">2026-11・340 commits</p>
-        <h3><a href="projects/game-agent.html">遊戲代理</a></h3>
-        <p>LLM 代理透過 MCP 伺服器操作一款回合制自走棋類遊戲。畫面辨識分類模型的訓練、評估、離線影格重放與資料集標註都包含在內。</p>
-        <div class="measure"><p class="val">0.47 <small>秒</small></p><p class="cap">全畫面 OCR，原本 18～25 秒</p></div>
-        <ul class="tags"><li>Python</li><li>MCP</li><li>ONNX</li><li>OpenCV</li></ul>
-        <p class="more">詳細頁 <span class="arrow" aria-hidden="true">→</span></p>
-      </article>
-      <article class="card" data-cat="ai">
-        <p class="note kind">2026-10 起・389 commits</p>
-        <h3><a href="projects/lecture-tool.html">上課紀錄工具</a></h3>
-        <p>macOS／iOS 錄音 App 加 Python 伺服器。本機 Qwen3-ASR 轉寫，AI 對照 Moodle 講義整理上課紀錄。</p>
-        <div class="measure"><p class="val">39/45</p><p class="cap">本機模型的關鍵詞命中（雲端對照 44/45）</p></div>
-        <ul class="tags"><li>Swift／SwiftUI</li><li>Python</li><li>Qwen3-ASR</li></ul>
-        <p class="repo"><a href="https://github.com/hezhen0816/lecture-notes">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a></p>
-        <p class="more">詳細頁 <span class="arrow" aria-hidden="true">→</span></p>
-      </article>
-      <article class="card last-wide" data-cat="backend">
-        <p class="note kind">兼職・2026.07 – 2026.09</p>
-        <h3><a href="projects/internal-systems.html">大金防火科技 內部系統</a></h3>
-        <p>報價、寄信、圖說、詢價、工務、會計等七個內部網頁系統，部署在公司 Windows 主機。</p>
-        <div class="measure"><p class="val">34 <small>樘</small></p><p class="cap">圖說自動化實案試跑，與人工成品相符</p></div>
-        <ul class="tags"><li>FastAPI</li><li>React／TypeScript</li><li>PWA</li></ul>
-        <p class="more">詳細頁 <span class="arrow" aria-hidden="true">→</span></p>
-      </article>
-      <article class="card plain pc wide vid span-all" id="v2x" data-cat="comp">
-        <div class="stack">
-          <p class="note kind">2026・5 人隊</p>
-        <p><span class="flag">決賽入圍</span></p>
-        <h3>5G-V2X 路口大車右轉內輪差預警</h3>
-        <p>2026 行動通訊實務競賽 智慧數位應用組的參賽作品，由資工系老師指導。主導開發（repo 93 個 commit 中 79 個為本人）。決賽在 2026 年 12 月 12 日。</p>
-        <p>另做了 Three.js 的 3D 路口監控儀表板：依 SUMO 路網重建路口，顯示大車右轉的內輪差掃掠區，並有騎士與大車的跟隨視角。決賽簡報的模擬量測中，路側 MEC 比基準最貼近時刻早 2.3 秒發出危險警示。</p>
-        <ul class="tags"><li>free5GC</li><li>OAI-MEP</li><li>UERANSIM</li><li>SUMO</li><li>Three.js</li></ul>
-        </div>
+      <article class="card plain pc v2x-card span-all" id="v2x" data-cat="hw">
+        <h3>3D 路口模擬</h3>
         <figure class="clip">
-          <video muted loop playsinline controls preload="none" data-inview-play width="1280" height="720" poster="assets/video/v2x-3d-orbit-poster.jpg" aria-label="路口監控儀表板 3D 版的錄影：鏡頭緩慢環繞路口，大車停等讓行，機車進入掃掠區時畫面出現危險警示">
-            <source src="assets/video/v2x-3d-orbit.mp4" type="video/mp4">
-          </video>
-          <figcaption>路口監控儀表板 3D 版（SUMO 模擬畫面）：鏡頭環繞，大車右轉時機車進入掃掠區，畫面出現危險警示。</figcaption>
+          <div class="v2x-player">
+            <video muted playsinline controls preload="none" width="1280" height="720" poster="assets/video/v2x-compare-poster.jpg" aria-label="3D 路口模擬的基準情境與路側預警對照影片">
+              <source src="assets/video/v2x-compare.mp4" type="video/mp4">
+            </video>
+            <button class="btn" type="button" hidden><span aria-hidden="true">▶</span> 播放對照・約 30 秒</button>
+          </div>
+          <figcaption>左側是基準情境，機車進入大車右轉的掃掠區。右側有路側預警，大車停等，機車直行通過。</figcaption>
+        </figure>
+        <div class="stack">
+          <p class="note kind">行動通訊實務競賽・決賽入圍</p>
+          <p>2026 行動通訊實務競賽的五人隊作品，我主導 5G-V2X 預警系統的開發。3D 路口用 Three.js 依 SUMO 路網重建，畫出大車右轉的內輪差掃掠範圍，並有騎士和大車的跟隨視角。</p>
+          <p>同一個路口跑 20 組隨機情境，沒有預警時有 8 組大車拖車和機車車身重疊，加上路側 MEC 預警後是 <strong>0 組</strong>；代價是大車在停止線前多等約 11.6 秒。</p>
+          <ul class="tags"><li><code>Three.js</code></li><li><code>SUMO</code></li><li><code>free5GC</code></li><li><code>OAI-MEP</code></li><li><code>UERANSIM</code></li></ul>
+        </div>
+      </article>
+      <article class="card plain pc wide span-all" id="inventor" data-cat="hw">
+        <div class="stack">
+          <p class="note kind">冷作競賽練習與模擬賽</p>
+          <h3>Inventor 3D 建模</h3>
+          <p>我用 Inventor 把歷屆全國技能競賽的冷作工程圖建成立體模型，練習時可以直接看各零件怎麼接。2023 到 2026 年共累計約 360 個零件檔，第 56 屆的公開試題也做成了 3D 列印模型。</p>
+          <p>2023、2024 年我替學弟出過分區模擬賽題目，工程圖、學科題與答案、展開說明和評分表都是我做的。</p>
+          <ul class="tags"><li><code>Autodesk Inventor</code></li><li>工程圖</li><li>展開圖</li><li><code>3D</code> 列印</li></ul>
+        </div>
+        <figure class="shot">
+          <button type="button" class="zoom" data-full="assets/img/projects/inventor-mock-54.webp" data-full-alt="第 54 屆分區賽模擬試題的 Inventor 工程圖：鋼鐵結構物的上視、前視、側視三視圖，標有尺寸、銲接符號與試題說明，右下角標題欄寫冷作職類、比例 1:3" aria-label="放大完整工程圖">
+            <img src="assets/img/projects/inventor-mock-54-front.png" width="769" height="577" alt="第 54 屆分區賽模擬試題的 Inventor 工程圖正視圖，標有尺寸與銲接符號" loading="lazy">
+            <span class="zoom-label">放大完整工程圖 <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption>第 54 屆分區賽模擬試題的 Inventor 工程圖（2024）</figcaption>
         </figure>
       </article>
+      <article class="card" data-cat="ai">
+        <p class="note kind">畫面辨識與離線重放</p>
+        <h3>遊戲畫面辨識代理</h3>
+        <p>先辨識頭像、遊戲階段和格子，把畫面整理成狀態，再交給語言模型決定下一步。我也做了離線影格重放，方便回頭檢查辨識結果。</p>
+        <ul class="tags"><li><code>MCP</code></li><li>影像分類</li><li><code>OCR</code></li></ul>
+        <a class="more" href="projects/game-agent.html">看畫面辨識怎麼做 <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+      <article class="card" data-cat="other">
+        <p class="note kind">公司內部使用</p>
+        <h3>公司內部系統</h3>
+        <p>我把報價、圖說和工務等工作做成七套內部系統，部署在公司 Windows 主機。</p>
+        <div class="measure"><p class="val">34 <small>樘</small></p><p class="cap">圖說自動化實案試跑，與人工成品相符</p></div>
+        <ul class="tags"><li><code>FastAPI</code></li><li><code>React</code></li><li><code>Windows</code></li></ul>
+        <a class="more" href="projects/internal-systems.html">看圖說怎麼自動產出 <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+      <article class="card" data-cat="ai">
+        <h3>上課紀錄工具</h3>
+        <p>用本機 Qwen3-ASR 把錄音轉成逐字稿，再由 AI 對照 Moodle 講義整理上課紀錄。我用同一組錄音比較了七種轉寫設定。</p>
+        <div class="measure"><p class="val">39/45</p><p class="cap">Qwen3-ASR 1.7B 關鍵詞命中數</p></div>
+        <ul class="tags"><li><code>macOS／iOS</code></li><li><code>Python</code></li><li><code>Qwen3-ASR</code></li></ul>
+        <p class="repo"><a href="https://github.com/hezhen0816/lecture-notes">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a></p>
+        <a class="more" href="projects/lecture-tool.html">看轉寫模型比較 <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section cat-group" data-group="ai" data-label="AI／研究" id="cat-ai" aria-labelledby="h-ai">
+<section class="section cat-group" data-group="hw" id="cat-hw" aria-labelledby="h-hw">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-ai">AI／研究</h2><p class="note">LLM 代理・評估・本地推論</p></div>
-    <div class="pgrid four">
-      <article class="card plain pc" data-cat="ai">
-        <p class="note kind">2026-05 起・573 commits</p>
-        <h3>自動化交易研究平台</h3>
-        <p>幣安 Demo／Testnet 上的交易代理，常駐在 Windows 主機。做離線回測、隨機對照、前向紙上交易與多重比較控管；判斷標準事先登記，再看結果。</p>
-        <ul class="tags"><li>回測</li><li>隨機對照</li><li>前向紙上交易</li></ul>
+    <div class="sec-head"><h2 id="h-hw">硬體與 3D 建模</h2></div>
+    <div class="pgrid">
+      <article class="card plain pc wide span-all" data-cat="hw">
+        <div class="stack">
+          <p class="note kind">物聯網導論課堂專題</p>
+          <h3>三角警示牌預警裝置</h3>
+          <p>這是三人一組的物聯網課堂專題。用手機遙控警示牌移動，ESP32-CAM 透過 Wi-Fi 把前方畫面傳回手機，警示牌上有三個 LED 燈環。</p>
+          <p>我負責 3D 建模與列印、電路組裝和手機控制介面。測試時馬達反應不正常，我跟 AI 一起查，發現模組沒有共地。</p>
+          <ul class="tags"><li><code>ESP32-CAM</code></li><li><code>Wi-Fi</code> 影像串流</li><li><code>L298N</code></li><li><code>3D</code> 列印</li></ul>
+        </div>
+        <div class="phones photos">
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/warning-device-front.webp" aria-label="放大照片"><img src="assets/img/projects/warning-device-front.webp" width="900" height="1200" alt="三角警示牌預警裝置正面：3D 列印的灰色三角支架，三個角各有一圈 LED 燈環，中間麵包板上是 ESP32-CAM，底部兩個灰色固定夾具" loading="lazy"></button><figcaption>正面：三角支架、LED 燈環與 ESP32-CAM</figcaption></figure>
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/warning-device-chassis.webp" aria-label="放大照片"><img src="assets/img/projects/warning-device-chassis.webp" width="900" height="1200" alt="三角警示牌預警裝置背面：壓克力車輪底盤上有電池盒、紅色 L298N 馬達驅動板與麵包板，三角支架立在底盤前方" loading="lazy"></button><figcaption>背面：車輪底盤、L298N 馬達驅動與電池盒</figcaption></figure>
+        </div>
       </article>
-      <article class="card plain pc" data-cat="ai">
-        <p class="note kind">2026-11</p>
-        <h3>本地大模型實測</h3>
-        <p>在 Mac 與 RTX 4060 筆電上跑 Qwen3.6-35B-A3B：量化、MTP、多模態，以及 llama.cpp RPC 跨機推論。附 bench 工具，用固定 12 題題組評分。</p>
-        <ul class="tags"><li>llama.cpp</li><li>量化</li><li>跨機推論</li></ul>
+      <article class="card plain pc wide span-all" data-cat="hw">
+        <div class="stack">
+          <p class="note kind">3 件列印零件</p>
+          <h3>參數化 3D 列印零件</h3>
+          <p>我用 Python 建模產生零件，先檢查尺寸和零件會不會卡到，再切片成 Bambu P2S 的列印檔。做過筆電硬碟立架、一元硬幣容器和拖鞋轉接件。</p>
+          <ul class="tags"><li><code>Python</code></li><li><code>trimesh</code></li><li><code>Bambu P2S</code></li><li><code>PETG／PLA／TPU</code></li></ul>
+        </div>
+        <div class="phones photos">
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/laptop-stand-preview.webp" aria-label="放大圖片"><img src="assets/img/projects/laptop-stand-preview.webp" width="942" height="954" alt="筆電硬碟立架的建模預覽：灰色底板與四根立柱，套上筆電（紅色）、腳墊（黃色）與兩顆硬碟（藍、綠）的外型，確認立柱避開腳墊" loading="lazy"></button><figcaption>筆電硬碟立架：建模後套上筆電與硬碟外型檢查干涉</figcaption></figure>
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/laptop-stand-photo.webp" aria-label="放大圖片"><img src="assets/img/projects/laptop-stand-photo.webp" width="900" height="1200" alt="印好的筆電硬碟立架放在桌上：兩顆外接硬碟立在槽裡，後方筆電由立柱夾住" loading="lazy"></button><figcaption>印好後實際使用；左前方的楔塊是別人的模型</figcaption></figure>
+        </div>
       </article>
-      <article class="card plain pc" data-cat="ai">
-        <p class="note kind">研究結果：前向驗證不成立</p>
-        <h3>crypto-forecast-lab</h3>
-        <p>用 LSTM／GRU 做價格預測與交易結果模型，再以前向驗證檢驗。結果是前向驗證不成立，照證據記錄為研究結論。</p>
-        <ul class="tags"><li>LSTM／GRU</li><li>前向驗證</li></ul>
-      </article>
-      <article class="card plain pc" data-cat="ai">
-        <p class="note kind">2026-11</p>
+      <article class="card plain pc span-all" data-cat="hw">
         <h3>AI 拍照</h3>
-        <p>XIAO ESP32S3 相機韌體、BLE 協定與 iOS／watchOS App，拍下的影像由 Claude 分析。</p>
-        <ul class="tags"><li>ESP32S3</li><li>BLE</li><li>watchOS</li></ul>
+        <p>我把 XIAO ESP32S3 相機和 iOS／watchOS App 用 BLE 接起來，照片交給 Claude 分析。</p>
+        <ul class="tags"><li><code>ESP32S3</code></li><li><code>BLE</code></li><li><code>watchOS</code></li></ul>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section cat-group" data-group="app" data-label="iOS／Mac App" id="cat-app" aria-labelledby="h-app">
+<section class="section cat-group" data-group="ai" id="cat-ai" aria-labelledby="h-ai">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-app">iOS／Mac App</h2><p class="note">SwiftUI・TestFlight・原生 App</p></div>
-    <div class="pgrid tri">
+    <div class="sec-head"><h2 id="h-ai">AI／研究</h2></div>
+    <div class="pgrid">
+      <article class="card plain pc span-all" data-cat="ai">
+        <p class="note kind">固定 12 題測試</p>
+        <h3>本地大模型實測</h3>
+        <p>我在 Mac 和 RTX 4060 筆電上測 Qwen3.6-35B-A3B 的量化、多模態和 MTP，也用 llama.cpp RPC 試跨機推論。各種設定都用同一組 12 題評分。</p>
+        <ul class="tags"><li><code>llama.cpp</code></li><li>量化</li><li>跨機推論</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section cat-group" data-group="app" id="cat-app" aria-labelledby="h-app">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-app">iOS／Mac App</h2></div>
+    <div class="pgrid">
       <article class="card plain pc wide span-all" data-cat="app">
         <div class="stack">
-          <p class="note kind">2026-10 起・473 commits</p>
+          <p class="note kind">TestFlight 小範圍使用</p>
+          <h3>班表鬧鐘</h3>
+          <p>App 讀取 iPhone 行事曆上的班表，用 AlarmKit 在上班前設系統鬧鐘。班表一改，鬧鐘就會跟著重設。</p>
+          <ul class="tags"><li><code>SwiftUI</code></li><li><code>AlarmKit</code></li><li><code>TestFlight</code></li></ul>
+        </div>
+        <div class="phones">
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/shift-alarm-main.webp" aria-label="放大截圖"><img src="assets/img/projects/shift-alarm-main.webp" width="736" height="1600" alt="班表鬧鐘主畫面：下一個鬧鐘的時間與未來 14 天的班表列表，每一班有開關" loading="lazy"></button><figcaption>下一個鬧鐘與班表</figcaption></figure>
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/shift-alarm-routine.webp" aria-label="放大截圖"><img src="assets/img/projects/shift-alarm-routine.webp" width="736" height="1600" alt="班表鬧鐘展開出門流程：一個班底下依序排好起床、吃飯、收行李等多個鬧鐘" loading="lazy"></button><figcaption>出門流程鬧鐘</figcaption></figure>
+        </div>
+      </article>
+      <article class="card plain pc wide span-all" data-cat="app">
+        <div class="stack">
+          <p class="note kind">TestFlight 測試</p>
           <h3>驗光國考錯題本</h3>
-          <p>爬取考選部歷屆試題轉成題庫；SwiftUI iOS App（錯題本、間隔重複、弱點分析）加 AI 出題解析伺服器，出題經重算與抽樣稽核。透過 TestFlight 給朋友使用。</p>
-          <ul class="tags"><li>SwiftUI</li><li>TestFlight</li><li>AI 出題</li></ul>
+          <p>把考選部歷屆試題做成題庫。App 會安排錯題複習，也能看各科的弱點。AI 產生的題目會重算和抽查，我透過 TestFlight 給朋友用。</p>
+          <ul class="tags"><li><code>SwiftUI</code></li><li><code>TestFlight</code></li><li><code>AI</code> 出題</li></ul>
           <p class="repo"><a href="https://github.com/hezhen0816/optometry-review">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a></p>
         </div>
         <div class="phones three">
@@ -142,142 +189,134 @@
           <figure class="clip-phone"><button type="button" class="vtoggle" aria-label="成績頁與學習紀錄錄影，按下可暫停或播放"><video muted loop playsinline preload="none" data-inview-play width="400" height="870" poster="assets/video/optometry-stats-poster.jpg" aria-label="驗光國考錯題本的成績頁與學習紀錄畫面錄影（範例資料）：先是成績頁，接著切到學習紀錄"><source src="assets/video/optometry-stats.mp4" type="video/mp4"></video></button><figcaption>成績頁與學習紀錄（範例資料）</figcaption></figure>
         </div>
       </article>
-      <article class="card plain pc wide span-all" data-cat="app">
-        <div class="stack">
-          <p class="note kind">2026-11 起・116 commits</p>
-        <h3>班表鬧鐘</h3>
-        <p>讀 iPhone 行事曆裡的班表，用 AlarmKit 在上班前設定系統鬧鐘；班表變動時自動重設。透過 TestFlight 給自己與另一位使用者使用。</p>
-          <ul class="tags"><li>SwiftUI</li><li>AlarmKit</li><li>TestFlight</li></ul>
-        </div>
-        <div class="media-col">
-        <div class="phones">
-          <figure><button type="button" class="zoom" data-full="assets/img/projects/shift-alarm-main.webp" aria-label="放大截圖"><img src="assets/img/projects/shift-alarm-main.webp" width="736" height="1600" alt="班表鬧鐘主畫面：下一個鬧鐘的時間與未來 14 天的班表列表，每一班有開關" loading="lazy"></button><figcaption>下一個鬧鐘與未來班表</figcaption></figure>
-          <figure><button type="button" class="zoom" data-full="assets/img/projects/shift-alarm-routine.webp" aria-label="放大截圖"><img src="assets/img/projects/shift-alarm-routine.webp" width="736" height="1600" alt="班表鬧鐘展開出門流程：一個班底下依序排好起床、吃飯、收行李等多個鬧鐘" loading="lazy"></button><figcaption>出門流程展開成逐步鬧鐘</figcaption></figure>
-        </div>
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/shift-alarm-design-vs-app.webp" aria-label="放大截圖"><img src="assets/img/projects/shift-alarm-design-vs-app.webp" width="649" height="568" alt="班表鬧鐘主畫面的左右對照：左邊是先畫好的可點擊設計稿，右邊是實作後的 App，兩者配置大致相同，都是下一個鬧鐘卡片在上、未來班表列表在下" loading="lazy"></button><figcaption>先畫可點擊設計稿（左），定案後實作（右）</figcaption></figure>
-        </div>
+    </div>
+    <div class="pgrid app-shots">
+      <article class="card plain pc" data-cat="app">
+        <p class="note kind">iPad App</p>
+        <h3>注音練字</h3>
+        <p>看注音，用 Apple Pencil 在田字格寫 TOCFL 詞彙，寫錯的字收進錯題本，用 FSRS-6 安排複習。</p>
+        <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/lianzi-practice.webp" aria-label="放大截圖"><img src="assets/img/projects/lianzi-practice.webp" width="1600" height="1112" alt="注音練字的練習畫面：上方是注音與例句，中間兩格田字格有手寫筆跡與淡色參考字，下方是「不會寫」與「寫對了」按鈕" loading="lazy"></button><figcaption>iPad 橫放的練習畫面（範例資料）</figcaption></figure>
+        <ul class="tags"><li><code>SwiftData</code></li><li><code>PencilKit</code></li><li><code>FSRS-6</code></li></ul>
       </article>
       <article class="card plain pc" data-cat="app">
-        <p class="note kind">2025-12 起・327 commits</p>
+        <p class="note kind">macOS App</p>
+        <h3>EpsonKit</h3>
+        <p>我想在 Mac 上用 Epson L3110 的列印、掃描和維護功能。這個 App 能把文件拆成手動雙面的頁序，也能排成小冊子。</p>
+        <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/epsonkit-print.webp" aria-label="放大截圖"><img src="assets/img/projects/epsonkit-print.webp" width="1600" height="1067" alt="EpsonKit 的列印頁：左側是預設組合，中間是 PDF 預覽，右側是紙張、品質、雙面與小冊子等設定" loading="lazy"></button><figcaption>列印頁</figcaption></figure>
+        <ul class="tags"><li><code>macOS</code></li><li>原生 App</li></ul>
+      </article>
+      <article class="card plain pc" data-cat="app">
+        <p class="note kind">網頁與 iOS App</p>
         <h3>Course Compass 修課羅盤</h3>
-        <p>臺科大課程與學分規劃。React／Vite Web（Vercel）、SwiftUI iOS、FastAPI 後端、Supabase。</p>
+        <p>用來規劃臺科大的課程和學分，可以查看各項畢業門檻還差多少。</p>
         <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/coursecompass-thresholds.webp" aria-label="放大截圖"><img src="assets/img/projects/coursecompass-thresholds.webp" width="1600" height="1000" alt="修課羅盤的畢業門檻頁（範例資料）：國文、英文、通識等共同門檻已有進度的進度條，右上角總學分 69 / 133，下方是匯入的雙主修應修科目表" loading="lazy"></button><figcaption>畢業門檻頁（範例資料）</figcaption></figure>
-        <ul class="tags"><li>React／Vite</li><li>SwiftUI</li><li>FastAPI</li><li>Supabase</li></ul>
+        <ul class="tags"><li><code>React／Vite</code></li><li><code>SwiftUI</code></li><li><code>FastAPI</code></li><li><code>Supabase</code></li></ul>
         <p class="repo"><a href="https://github.com/hezhen0816/course-compass">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a></p>
       </article>
+    </div>
+    <div class="pgrid app-tools">
       <article class="card plain pc" data-cat="app">
-        <p class="note kind">2026-10 起・11 commits</p>
-        <h3>注音練字</h3>
-        <p>iPad App：看注音，用 Apple Pencil 在田字格寫 TOCFL 詞彙；寫錯的字進錯題本，以 FSRS-6 排複習。</p>
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/lianzi-practice.webp" aria-label="放大截圖"><img src="assets/img/projects/lianzi-practice.webp" width="1600" height="1112" alt="注音練字的練習畫面：上方是注音與例句，中間兩格田字格有手寫筆跡與淡色參考字，下方是「不會寫」與「寫對了」按鈕" loading="lazy"></button><figcaption>iPad 橫放的練習畫面（範例資料）</figcaption></figure>
-        <ul class="tags"><li>SwiftData</li><li>PencilKit</li><li>FSRS-6</li></ul>
-      </article>
-      <article class="card last-wide plain pc" data-cat="app">
-        <p class="note kind">2026-10 起・57 commits</p>
-        <h3>EpsonKit</h3>
-        <p>替 Epson L3110 補上 macOS 官方驅動缺少功能的原生 App：列印（含手動雙面拆頁、小冊子編排）、佇列與狀態、掃描、影印、維護。</p>
-        <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/epsonkit-print.webp" aria-label="放大截圖"><img src="assets/img/projects/epsonkit-print.webp" width="1600" height="1067" alt="EpsonKit 的列印頁：左側是預設組合，中間是 PDF 預覽，右側是紙張、品質、雙面與小冊子等設定" loading="lazy"></button><figcaption>列印頁（乾跑模式，未送印）</figcaption></figure>
-        <ul class="tags"><li>macOS</li><li>原生 App</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section cat-group" data-group="backend" data-label="後端與自架服務" id="cat-backend" aria-labelledby="h-backend">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="h-backend">後端與自架服務</h2><p class="note">Windows 主機・Tailscale</p></div>
-    <div class="pgrid tri">
-      <article class="card plain pc" data-cat="backend">
-        <p class="note kind">2026-09 起・67 commits</p>
-        <h3>回家時機：公車到站預測</h3>
-        <p>結合使用者位置、捷運行程與公車即時位置，自行預測公車到站，提示現在要趕還是可以再等。Python 服務部署在 Windows 主機，手機經 Tailscale HTTPS 使用。</p>
-        <ul class="tags"><li>Python</li><li>Tailscale</li><li>Windows 主機</li></ul>
-      </article>
-      <article class="card plain pc" data-cat="backend">
-        <p class="note kind">2026-10 起・43 commits</p>
-        <h3>影片下載服務</h3>
-        <p>在 iPhone 網頁貼上影片連結，Windows 主機上的服務用 yt-dlp 與 ffmpeg 轉成單一 MP4 並回傳，存入相簿。服務自架在 Windows 主機，手機經 Tailscale 連線。</p>
-        <ul class="tags"><li>yt-dlp</li><li>ffmpeg</li><li>Windows 主機</li><li>Tailscale</li></ul>
-      </article>
-      <article class="card last-wide plain pc" data-cat="backend">
-        <p class="note kind">冷氣廠商雲端 API 逆向</p>
-        <h3>冷氣控制</h3>
-        <p>逆向冷氣廠商的雲端 API，建了資料採集（SQLite）、規則控制服務與 Mac 選單列 App。</p>
-        <ul class="tags"><li>SQLite</li><li>API 逆向</li><li>macOS 選單列</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section cat-group" data-group="tools" data-label="系統與工具" id="cat-tools" aria-labelledby="h-tools">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="h-tools">系統與工具</h2><p class="note">備份・逆向・小工具</p></div>
-    <div class="pgrid two">
-      <article class="card plain pc" data-cat="tools">
-        <p class="note kind">加密備份</p>
-        <h3>macbackup</h3>
-        <p>restic 加密備份到兩處、append-only；還原時抽樣做 SHA-256 比對。</p>
-        <ul class="tags"><li>restic</li><li>SHA-256</li></ul>
-      </article>
-      <article class="card plain pc" data-cat="tools">
-        <p class="note kind">BLE 協定分析</p>
-        <h3>手指機器人 BLE 逆向</h3>
-        <p>封包擷取、ATT 寫入整理，以及 bleak 探測腳本。</p>
-        <ul class="tags"><li>BLE</li><li>bleak</li></ul>
-      </article>
-    </div>
-    <details class="more-tools">
-      <summary>更多小工具與早期作品（4）</summary>
-      <div class="pgrid four">
-      <article class="card plain pc" data-cat="tools">
-        <p class="note kind">2026-11・10 commits</p>
+        <p class="note kind">macOS 音訊工具</p>
         <h3>螢幕音量</h3>
-        <p>讓 HDMI／DisplayPort 外接螢幕在 macOS 能用系統音量鍵調音量。虛擬音訊驅動是 BlackHole 原始碼改名後建置（程式沒有改），專案本身的部分是 Swift 轉送程式（環形緩衝、路由決策），把聲音轉到螢幕。</p>
-        <ul class="tags"><li>Swift</li><li>BlackHole（改名建置）</li></ul>
+        <p>我用 BlackHole 原始碼建出虛擬音訊裝置（程式沒改），再用 Swift 做環形緩衝和音訊路由，讓外接螢幕能用系統音量鍵調整。</p>
+        <ul class="tags"><li><code>Swift</code></li><li><code>BlackHole</code>（改名建置）</li></ul>
       </article>
-      <article class="card plain pc" data-cat="tools">
-        <p class="note kind">2026-10・8 commits</p>
-        <h3>TR 教室空堂查詢</h3>
-        <p>用臺科大課程查詢系統的課表資料，判斷 TR 大樓教室在指定時間是否空堂。只用 Python 標準函式庫。</p>
-        <ul class="tags"><li>Python</li></ul>
-      </article>
-      <article class="card plain pc" data-cat="tools">
-        <p class="note kind">2026-09 起・14 commits</p>
-        <h3>評分表自動計算</h3>
-        <p>把全國技能競賽金屬結構製作職類的評分標準表做成本機評分網頁：選手、裁判評分、自動計分與排名。</p>
-        <ul class="tags"><li>Node</li></ul>
-      </article>
-      <article class="card plain pc" data-cat="tools">
-        <p class="note kind">2022 起</p>
-        <h3>早期作品</h3>
-        <p>2022 年寫的 Python 股價查詢小程式；向 BambuStudio 提交的繁體中文翻譯 PR #9705 已於 2026-02-24 合併。</p>
-        <ul class="tags"><li>Python</li><li>開源貢獻</li></ul>
+      <article class="card plain pc" data-cat="app">
+        <p class="note kind">Mac 選單列 App</p>
+        <h3>冷氣控制</h3>
+        <p>我分析冷氣廠商的雲端 API，做了資料採集和規則控制，再接到 Mac 選單列。</p>
+        <ul class="tags"><li><code>SQLite</code></li><li><code>API</code> 逆向</li><li><code>macOS</code> 選單列</li></ul>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section cat-group" data-group="other" id="cat-other" aria-labelledby="h-other">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-other">其他</h2></div>
+    <div class="pgrid other-shots">
+      <article class="card plain pc" id="cat-comp" data-cat="other">
+        <p class="note kind">大專組優勝第五名</p>
+        <h3>AI Monster 未來生存挑戰賽</h3>
+        <p>三人一隊，「先一步」和「安心伴 CareBot」兩題的作品由我製作。</p>
+        <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/xianyibu-demo.webp" aria-label="放大截圖"><img src="assets/img/projects/xianyibu-demo.webp" width="860" height="670" alt="「先一步」展示網頁：調整壓力程度、選可用時間與目前狀態，寫下狀況後讓 AI 建議下一步" loading="lazy"></button><figcaption>「先一步」展示網頁</figcaption></figure>
+        <ul class="tags"><li><code>HTML</code>／<code>JS</code></li><li>LLM API</li></ul>
+      </article>
+      <article class="card plain pc" data-cat="other">
+        <p class="note kind">課堂專題</p>
+        <h3>物件導向程式設計實習 團隊專案</h3>
+        <p>我主要負責電路修復與五子棋兩個團隊專案，C++ 處理核心邏輯，再透過 HTTP API 接到 React 介面。</p>
+        <div class="phones duo-shots">
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/circuit-repair.webp" aria-label="放大截圖"><img src="assets/img/projects/circuit-repair.webp" width="670" height="484" alt="源石電路修復遊戲畫面：7×5 盤面上放了藍色與綠色零件，周圍是每列每欄的顏色數字提示，右側是零件庫與操作面板" loading="lazy"></button><figcaption>電路修復</figcaption></figure>
+          <figure><button type="button" class="zoom" data-full="assets/img/projects/gomoku-result.webp" aria-label="放大截圖"><img src="assets/img/projects/gomoku-result.webp" width="860" height="668" alt="五子棋專案產生的對局結果圖：黑子連成五子獲勝，紅圈標出最後一步" loading="lazy"></button><figcaption>五子棋</figcaption></figure>
+        </div>
+        <ul class="tags"><li><code>C++</code></li><li><code>HTTP API</code></li><li><code>React</code></li></ul>
+      </article>
+      <article class="card plain pc" id="cat-backend" data-cat="other">
+        <p class="note kind">手機網頁</p>
+        <h3>回家時機：公車到站預測</h3>
+        <p>把位置、捷運行程和公車即時位置一起拿來估算公車到站時間，提醒我現在要趕還是可以再等。Python 服務跑在 Windows 主機上，手機透過 Tailscale 使用。</p>
+        <ul class="tags"><li><code>Python</code></li><li><code>Tailscale</code></li><li><code>Windows</code> 主機</li></ul>
+      </article>
+    </div>
+    <details class="more-tools" id="cat-tools">
+      <summary>其他自用工具與小實驗</summary>
+      <div class="pgrid">
+        <article class="card plain pc" data-cat="other">
+          <p class="note kind">Demo／Testnet</p>
+          <h3>自動化交易研究平台</h3>
+          <p>我在幣安的測試環境做交易代理，用離線回測、隨機對照和前向紙上交易測試。先訂好判斷標準，再看結果。</p>
+          <ul class="tags"><li>回測</li><li>隨機對照</li><li>前向紙上交易</li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <p class="note kind">時間序列預測</p>
+          <h3>crypto-forecast-lab</h3>
+          <p>我用 LSTM 和 GRU 試做價格預測，用前向驗證檢查，結果沒有通過。</p>
+          <ul class="tags"><li><code>LSTM／GRU</code></li><li>前向驗證</li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <h3>影片下載服務</h3>
+          <p>在 iPhone 的網頁貼上影片連結，Windows 主機就用 yt-dlp 和 ffmpeg 轉成 MP4，傳回手機存進相簿。</p>
+          <ul class="tags"><li><code>yt-dlp</code></li><li><code>ffmpeg</code></li><li><code>Windows</code> 主機</li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <h3>TR 教室空堂查詢</h3>
+          <p>我用 Python 標準函式庫讀臺科大的課表，查 TR 大樓的教室在指定時間有沒有課。</p>
+          <ul class="tags"><li><code>Python</code></li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <p class="note kind">藍牙逆向</p>
+          <h3>手指機器人 BLE 逆向</h3>
+          <p>我擷取 BLE 封包，整理 ATT 寫入指令，也用 bleak 做了探測腳本。</p>
+          <ul class="tags"><li><code>BLE</code></li><li><code>bleak</code></li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <h3>評分表自動計算</h3>
+          <p>把全國技能競賽金屬結構製作職類的評分表做成網頁，裁判填完就能算總分和排名。</p>
+          <ul class="tags"><li><code>Node</code></li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <h3>macbackup</h3>
+          <p>用 restic 把資料加密備份到兩處，備份只能新增。還原時抽樣比對 SHA-256。</p>
+          <ul class="tags"><li><code>restic</code></li><li><code>SHA-256</code></li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <p class="note kind">開源貢獻</p>
+          <h3>BambuStudio 繁體中文翻譯</h3>
+          <p>我送出 BambuStudio 切片軟體的繁體中文翻譯，2026 年 2 月已合併。</p>
+          <ul class="tags"><li>開源貢獻</li><li>翻譯</li></ul>
+        </article>
+        <article class="card plain pc" data-cat="other">
+          <p class="note kind">2021 年起</p>
+          <h3>股價查詢工具</h3>
+          <p>自學 Python 時寫的股價查詢小程式：用 tkinter 做視窗，輸入代號後用 selenium 抓即時股價。</p>
+          <figure class="shot"><button type="button" class="zoom" data-full="assets/img/projects/stock-gui-2022.webp" aria-label="放大截圖"><img src="assets/img/projects/stock-gui-2022.webp" width="617" height="316" alt="股價查詢小程式的 tkinter 視窗：輸入 2330 後顯示即時股價與搜尋列表" loading="lazy"></button><figcaption>2022 年的程式畫面</figcaption></figure>
+          <ul class="tags"><li><code>Python</code></li><li><code>tkinter</code></li><li><code>selenium</code></li></ul>
+        </article>
+      </div>
     </details>
   </div>
 </section>
-
-<section class="section cat-group" data-group="comp" data-label="競賽與課程" id="cat-comp" aria-labelledby="h-comp">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="h-comp">競賽與課程</h2><p class="note">2026・團隊</p></div>
-    <div class="pgrid two">
-      <article class="card plain pc" data-cat="comp">
-        <p class="note kind">2026・3 人隊</p>
-        <p><span class="flag">大專組 優勝第五名</span></p>
-        <h3>AI Monster 未來生存挑戰賽</h3>
-        <p>作品包含「先一步」Demo 網頁與「安心伴 CareBot」簡報，主要負責 Demo 網頁與簡報。</p>
-      </article>
-      <article class="card plain pc" data-cat="comp">
-        <p class="note kind">114-2・實習課成績 A+</p>
-        <h3>物件導向程式設計實習 團隊專案</h3>
-        <p>電路修復與五子棋兩個團隊專案，C++ 核心搭配 HTTP API 與 React 介面；我是主要負責人。</p>
-        <ul class="tags"><li>C++</li><li>HTTP API</li><li>React</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
 
 </main>
 <footer class="site-foot">

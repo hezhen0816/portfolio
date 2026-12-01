@@ -51,7 +51,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* small annotation text, like lettering on a drawing */
 .note {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.8125rem;
   line-height: 1.5;
   letter-spacing: 0.04em;
@@ -60,6 +60,10 @@ a:hover { text-decoration-thickness: 2px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .lead { font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); color: var(--ink-2); max-width: 36em; }
 .muted { color: var(--muted); }
+
+@media (min-width: 900px) {
+  main p, .kv dd, .dots li, .limits li { max-inline-size: 36em; max-inline-size: 36ic; }
+}
 
 .skip {
   position: absolute; left: 12px; top: -80px; z-index: 10;
