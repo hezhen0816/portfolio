@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>驗光國考錯題本｜賀震</title>
+<meta name="description" content="我把考選部驗光師歷屆試題做成題庫，做了 SwiftUI iOS 錯題本 App 和 AI 解析伺服器，透過 TestFlight 給朋友使用。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="驗光國考錯題本｜賀震">
+<meta property="og:description" content="我把考選部驗光師歷屆試題做成題庫，做了 SwiftUI iOS 錯題本 App 和 AI 解析伺服器，透過 TestFlight 給朋友使用。">
+<meta property="og:url" content="https://hezhen0816.github.io/portfolio/projects/optometry.html">
+<meta property="og:image" content="https://hezhen0816.github.io/portfolio/assets/img/optometry-today.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/sections.css">
+<script src="../assets/js/motion.js"></script>
+<script src="../assets/js/gallery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">賀震 <span class="note">臺科大資工・大二</span></a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <ul>
+        <li><a href="../index.html">首頁</a></li>
+        <li><a href="../projects.html" aria-current="page">專案</a></li>
+        <li><a href="../experience.html">經歷</a></li>
+        <li><a href="../index.html#contact">聯絡</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<div class="wrap page-head">
+  <a class="crumb" href="../projects.html">← 專案</a>
+  <p class="note">TestFlight 測試</p>
+  <h1>驗光國考錯題本</h1>
+  <p class="lead">我把考選部的驗光師歷屆試題做成題庫，做了 iOS App 安排錯題複習、看各科弱點，再用 AI 伺服器產生題目解析。我透過 TestFlight 給朋友用。</p>
+  <ul class="tags"><li><code>SwiftUI</code></li><li><code>TestFlight</code></li><li><code>AI</code> 出題</li></ul>
+  <p class="repo"><a href="https://github.com/hezhen0816/optometry-review">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a></p>
+</div>
+
+<div class="wrap stack-lg">
+  <section aria-labelledby="arch">
+    <div class="sec-head"><h2 id="arch">從歷屆試題到 App</h2></div>
+    <figure class="diagram">
+      <svg class="d-wide" viewBox="0 0 760 290" role="img" aria-labelledby="optw-t optw-d">
+  <title id="optw-t">驗光國考錯題本的資料與 AI 解析流程</title>
+  <desc id="optw-d">考選部歷屆試題轉成題庫，打包進 SwiftUI iOS App；App 有今日複習、錯題本與間隔重複、單科模擬考、成績與弱點分析。App 向 AI 解析伺服器請求解析，伺服器請 Claude 產生，並與官方答案核對，不一致就重產。另有一組 AI 模擬題，經重算與抽查後與題庫並列放進 App。</desc>
+  <defs><marker id="optw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="optw-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="optw-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="26" y="30" width="170" height="62"/>
+  <text class="dg-t" x="111" y="56.5">考選部歷屆試題</text>
+  <text class="dg-s" x="111" y="72.5">試題、答案、更正答案</text>
+  <rect class="dg-box dg-hot" x="26" y="120" width="170" height="62"/>
+  <text class="dg-t" x="111" y="138">題庫</text>
+  <text class="dg-s" x="111" y="154">題目與官方答案</text>
+  <text class="dg-s" x="111" y="171">打包進 App</text>
+  <rect class="dg-box dg-dashed" x="26" y="214" width="170" height="62"/>
+  <text class="dg-t" x="111" y="232">AI 模擬題</text>
+  <text class="dg-s" x="111" y="248">獨立題組</text>
+  <text class="dg-s" x="111" y="265">重算、抽查</text>
+  <path class="dg-line" d="M111 93 V119" marker-end="url(#optw-ar)"/>
+  <path class="dg-line" d="M197 245 H253" marker-end="url(#optw-ar)"/>
+  <path class="dg-line" d="M197 151 H253" marker-end="url(#optw-ar)"/>
+  <rect class="dg-box dg-hot" x="254" y="30" width="240" height="246"/>
+  <text class="dg-t" x="374" y="56">iOS App</text>
+  <text class="dg-s" x="374" y="72">SwiftUI</text>
+  <rect class="dg-box" x="278" y="86" width="192" height="34"/>
+  <text class="dg-t" x="374" y="108" style="font-weight:500">今日複習</text>
+  <rect class="dg-box" x="278" y="130" width="192" height="34"/>
+  <text class="dg-t" x="374" y="152" style="font-weight:500">錯題本・間隔重複</text>
+  <rect class="dg-box" x="278" y="174" width="192" height="34"/>
+  <text class="dg-t" x="374" y="196" style="font-weight:500">單科模擬考</text>
+  <rect class="dg-box" x="278" y="218" width="192" height="34"/>
+  <text class="dg-t" x="374" y="240" style="font-weight:500">成績與弱點分析</text>
+  <rect class="dg-box" x="566" y="30" width="168" height="62"/>
+  <text class="dg-t" x="650" y="56.5">AI 解析伺服器</text>
+  <text class="dg-s" x="650" y="72.5">解析、追問</text>
+  <rect class="dg-box" x="566" y="122" width="168" height="56"/>
+  <text class="dg-t dg-tm" x="650" y="145.5">Claude API</text>
+  <text class="dg-s" x="650" y="161.5">產生解析</text>
+  <rect class="dg-box dg-hot" x="566" y="208" width="168" height="68"/>
+  <text class="dg-t" x="650" y="229">核對官方答案</text>
+  <text class="dg-s" x="650" y="245">不一致就重產</text>
+  <text class="dg-s" x="650" y="262">通過才快取</text>
+  <path class="dg-line" d="M495 56 H565" marker-end="url(#optw-ar)"/>
+  <path class="dg-line" d="M565 76 H496" marker-end="url(#optw-ar)"/>
+  <text class="dg-s" x="530" y="49">請求</text>
+  <text class="dg-s" x="530" y="94">解析</text>
+  <path class="dg-line" d="M650 93 V121" marker-end="url(#optw-ar)"/>
+  <path class="dg-line" d="M650 179 V207" marker-end="url(#optw-ar)"/>
+</svg>
+      <svg class="d-tall" viewBox="0 0 320 668" role="img" aria-labelledby="optt-t optt-d">
+  <title id="optt-t">驗光國考錯題本的資料與 AI 解析流程</title>
+  <desc id="optt-d">考選部歷屆試題轉成題庫，打包進 SwiftUI iOS App；App 有今日複習、錯題本與間隔重複、單科模擬考、成績與弱點分析。App 向 AI 解析伺服器請求解析，伺服器請 Claude 產生，並與官方答案核對，不一致就重產。另有一組 AI 模擬題，經重算與抽查後與題庫並列放進 App。</desc>
+  <defs><marker id="optt-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="optt-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="optt-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="20" y="10" width="280" height="52"/>
+  <text class="dg-t" x="160" y="31.5">考選部歷屆試題</text>
+  <text class="dg-s" x="160" y="47.5">試題、答案、更正答案</text>
+  <path class="dg-line" d="M110 63 V95" marker-end="url(#optt-ar)"/>
+  <rect class="dg-box dg-hot" x="20" y="96" width="180" height="62"/>
+  <text class="dg-t" x="110" y="114">題庫</text>
+  <text class="dg-s" x="110" y="130">題目與官方答案</text>
+  <text class="dg-s" x="110" y="147">打包進 App</text>
+  <rect class="dg-box dg-dashed" x="212" y="96" width="88" height="62"/>
+  <text class="dg-t" x="256" y="114">AI 模擬題</text>
+  <text class="dg-s" x="256" y="130">獨立題組</text>
+  <text class="dg-s" x="256" y="147">重算、抽查</text>
+  <path class="dg-line" d="M256 159 V191" marker-end="url(#optt-ar)"/>
+  <path class="dg-line" d="M110 159 V191" marker-end="url(#optt-ar)"/>
+  <rect class="dg-box dg-hot" x="20" y="192" width="280" height="230"/>
+  <text class="dg-t" x="160" y="218">iOS App</text>
+  <text class="dg-s" x="160" y="234">SwiftUI</text>
+  <rect class="dg-box" x="44" y="248" width="232" height="32"/>
+  <text class="dg-t" x="160" y="269" style="font-weight:500">今日複習</text>
+  <rect class="dg-box" x="44" y="290" width="232" height="32"/>
+  <text class="dg-t" x="160" y="311" style="font-weight:500">錯題本・間隔重複</text>
+  <rect class="dg-box" x="44" y="332" width="232" height="32"/>
+  <text class="dg-t" x="160" y="353" style="font-weight:500">單科模擬考</text>
+  <rect class="dg-box" x="44" y="374" width="232" height="32"/>
+  <text class="dg-t" x="160" y="395" style="font-weight:500">成績與弱點分析</text>
+  <path class="dg-line" d="M100 423 V465" marker-end="url(#optt-ar)"/>
+  <path class="dg-line" d="M220 465 V424" marker-end="url(#optt-ar)"/>
+  <text class="dg-s dg-r" x="92" y="450">請求</text>
+  <text class="dg-s dg-l" x="228" y="450">解析</text>
+  <rect class="dg-box" x="20" y="466" width="280" height="54"/>
+  <text class="dg-t" x="160" y="488.5">AI 解析伺服器</text>
+  <text class="dg-s" x="160" y="504.5">解析、追問</text>
+  <path class="dg-line" d="M160 521 V551" marker-end="url(#optt-ar)"/>
+  <rect class="dg-box" x="20" y="552" width="280" height="44"/>
+  <text class="dg-t dg-tm" x="160" y="579">Claude API</text>
+  <path class="dg-line" d="M160 597 V625" marker-end="url(#optt-ar)"/>
+  <rect class="dg-box dg-hot" x="20" y="626" width="280" height="40"/>
+  <text class="dg-t" x="160" y="651">核對官方答案，不一致就重產</text>
+</svg>
+    </figure>
+    <dl class="kv">
+      <div><dt>題庫</dt><dd>我從考選部下載歷屆試題、答案和更正答案，轉成題庫。</dd></div>
+      <div><dt>App</dt><dd>SwiftUI 做的 iOS App：今日複習、錯題本與間隔重複、單科模擬考，以及成績和各科弱點分析。</dd></div>
+      <div><dt>AI 解析</dt><dd>App 遇到不懂的題目，會向 AI 解析伺服器要解析；伺服器請 Claude 產生，並和官方答案核對，不一致就重新產生。</dd></div>
+      <div><dt>AI 出題</dt><dd>AI 產生的題目另成一組模擬題，會重算和抽查。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="shots">
+    <div class="sec-head"><h2 id="shots">App 畫面</h2></div>
+    <div class="phones three" data-gallery>
+      <figure><button type="button" class="zoom" data-full="../assets/img/optometry-today.png" aria-label="放大截圖"><img src="../assets/img/optometry-today.png" width="600" height="1304" alt="驗光國考錯題本的今日複習畫面：今天答對題數、待複習題數與各科要再練的錯題數" loading="lazy"></button><figcaption>今日複習</figcaption></figure>
+      <figure><button type="button" class="zoom" data-full="../assets/img/optometry-subject.png" aria-label="放大截圖"><img src="../assets/img/optometry-subject.png" width="600" height="1304" alt="驗光國考錯題本的單科成績畫面：模擬考分數走勢、新題與複習題正確率、較弱的單元" loading="lazy"></button><figcaption>單科成績與弱點分析</figcaption></figure>
+      <figure class="clip-phone"><button type="button" class="vtoggle" aria-label="成績頁與學習紀錄錄影，按下可暫停或播放"><video muted loop playsinline preload="none" data-inview-play width="400" height="870" poster="../assets/video/optometry-stats-poster.jpg" aria-label="驗光國考錯題本的成績頁與學習紀錄畫面錄影（範例資料）：先是成績頁，接著切到學習紀錄"><source src="../assets/video/optometry-stats.mp4" type="video/mp4"></video></button><figcaption>成績頁與學習紀錄（範例資料）</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="其他專案">
+    <a href="warning-device.html">← 三角警示牌預警裝置</a>
+    <a href="course-compass.html">Course Compass 修課羅盤 →</a>
+  </nav>
+</div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="note">賀震・臺科大不分系學士班（分流資訊工程系）</p>
+    <p class="foot-links">
+      <a href="mailto:B11430207@mail.ntust.edu.tw">B11430207@mail.ntust.edu.tw</a>
+      <a href="https://github.com/hezhen0816" rel="noopener">github.com/hezhen0816</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

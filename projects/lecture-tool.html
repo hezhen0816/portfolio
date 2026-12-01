@@ -50,12 +50,41 @@
         <figure class="summary-shot"><button type="button" class="zoom" data-full="../assets/img/lecture-notes.webp" aria-label="放大截圖"><img src="../assets/img/lecture-notes.webp" width="600" height="1304" alt="上課紀錄工具 iOS 版的上課紀錄畫面：課程為經濟學原理，分成重點整理、逐字稿、重要事項三個分頁，重點整理為需求價格彈性的條列與表格"></button><figcaption>iOS 版整理稿（範例）</figcaption></figure>
         <figure><button type="button" class="zoom" data-full="../assets/img/lecture-recording.png" aria-label="放大截圖"><img src="../assets/img/lecture-recording.png" width="460" height="535" alt="上課紀錄工具 iOS 版的錄音畫面：課程名稱、計時 0:00:12、音量波形，以及暫停與停止並上傳按鈕"></button><figcaption>錄音畫面（範例）</figcaption></figure>
       </div>
-      <ol class="flow">
-        <li><span class="n" aria-hidden="true"></span><strong>錄音</strong><span class="d">Mac 選單列或 iOS App</span></li>
-        <li><span class="n" aria-hidden="true"></span><strong>從當週講義抓專有名詞</strong><span class="d">轉寫時用來提示模型</span></li>
-        <li><span class="n" aria-hidden="true"></span><strong>轉成逐字稿</strong><span class="d">自己的主機跑 Qwen3-ASR 1.7B</span></li>
-        <li><span class="n" aria-hidden="true"></span><strong>整理重點和老師交代的事</strong><span class="d">Claude 對照 Moodle 講義</span></li>
-      </ol>
+<figure class="diagram">
+      <svg class="d-compact" viewBox="0 0 320 392" role="img" aria-labelledby="lect-t lect-d">
+  <title id="lect-t">上課紀錄工具的處理流程與資料去向</title>
+  <desc id="lect-d">Mac 選單列或 iOS App 錄音，音檔在自己的主機由 Qwen3-ASR 1.7B 轉成逐字稿，轉寫前先從 Moodle 當週講義抓專有名詞當提示。逐字稿和講義文字交給 Claude，整理成重點和老師交代的事。</desc>
+  <defs><marker id="lect-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="lect-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="lect-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="20" y="10" width="180" height="54"/>
+  <text class="dg-t" x="110" y="32.5">錄音</text>
+  <text class="dg-s" x="110" y="48.5">Mac 選單列或 iOS App</text>
+  <path class="dg-line" d="M110 65 V103" marker-end="url(#lect-ar)"/>
+  <rect class="dg-zone" x="10" y="90" width="200" height="126"/>
+  <text class="dg-z" x="22" y="108">自己的主機</text>
+  <rect class="dg-box dg-hot" x="20" y="118" width="180" height="84"/>
+  <text class="dg-t dg-tm" x="110" y="147">Qwen3-ASR 1.7B</text>
+  <text class="dg-s" x="110" y="163">轉成逐字稿</text>
+  <text class="dg-s" x="110" y="180">音檔不出主機</text>
+  <path class="dg-line" d="M110 217 V251" marker-end="url(#lect-ar)"/>
+  <text class="dg-s dg-l" x="120" y="240">逐字稿</text>
+  <rect class="dg-box" x="20" y="252" width="180" height="66"/>
+  <text class="dg-t dg-tm" x="110" y="272">Claude</text>
+  <text class="dg-s" x="110" y="288">整理重點和</text>
+  <text class="dg-s" x="110" y="305">老師交代的事</text>
+  <path class="dg-line" d="M110 319 V339" marker-end="url(#lect-ar)"/>
+  <rect class="dg-box" x="20" y="340" width="180" height="44"/>
+  <text class="dg-t" x="110" y="367">上課紀錄</text>
+  <rect class="dg-box" x="228" y="118" width="84" height="84"/>
+  <text class="dg-t" x="270" y="155.5">Moodle</text>
+  <text class="dg-s" x="270" y="171.5">當週講義</text>
+  <path class="dg-line" d="M227 160 H201" marker-end="url(#lect-ar)"/>
+  <text class="dg-s" x="262" y="108">專有名詞</text>
+  <path class="dg-line" d="M270 203 V285 H201" marker-end="url(#lect-ar)"/>
+  <text class="dg-s dg-l" x="278" y="244">講義</text>
+  <text class="dg-s dg-l" x="278" y="260">文字</text>
+</svg>
+      <figcaption>錄音檔留在自己的主機；逐字稿和講義文字才交給 Claude。</figcaption>
+    </figure>
     </div>
   </section>
 
@@ -83,7 +112,7 @@
 
   <nav class="pager" aria-label="其他專案">
     <a href="internal-systems.html">← 公司內部系統</a>
-    <a href="../projects.html">全部專案 →</a>
+    <a href="warning-device.html">三角警示牌預警裝置 →</a>
   </nav>
 </div>
 </article>

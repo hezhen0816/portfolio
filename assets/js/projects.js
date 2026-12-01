@@ -71,17 +71,4 @@
     target.scrollIntoView({ behavior: "instant" });
   }
   window.addEventListener("hashchange", fromHash);
-
-  const player = document.querySelector(".v2x-player");
-  if (player) {
-    const video = player.querySelector("video");
-    const playButton = player.querySelector("button");
-    playButton.hidden = false;
-    playButton.addEventListener("click", () => video.play().catch(() => {}));
-    video.addEventListener("playing", () => {
-      const handOffFocus = document.activeElement === playButton;
-      playButton.hidden = true;
-      if (handOffFocus) video.focus({ preventScroll: true });
-    }, { once: true });
-  }
 })();

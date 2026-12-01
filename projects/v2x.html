@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5G-V2X 路口大車右轉預警與 3D 儀表板｜賀震</title>
+<meta name="description" content="我主導開發 5G-V2X 路口大車右轉內輪差預警系統：SUMO 模擬、5G 核心網、OAI-MEP 邊緣預警，以及 Three.js 3D 路口儀表板。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5G-V2X 路口大車右轉預警與 3D 儀表板｜賀震">
+<meta property="og:description" content="我主導開發 5G-V2X 路口大車右轉內輪差預警系統：SUMO 模擬、5G 核心網、OAI-MEP 邊緣預警，以及 Three.js 3D 路口儀表板。">
+<meta property="og:url" content="https://hezhen0816.github.io/portfolio/projects/v2x.html">
+<meta property="og:image" content="https://hezhen0816.github.io/portfolio/assets/video/v2x-compare-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/sections.css">
+<script src="../assets/js/motion.js"></script>
+<script src="../assets/js/player.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">賀震 <span class="note">臺科大資工・大二</span></a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <ul>
+        <li><a href="../index.html">首頁</a></li>
+        <li><a href="../projects.html" aria-current="page">專案</a></li>
+        <li><a href="../experience.html">經歷</a></li>
+        <li><a href="../index.html#contact">聯絡</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<div class="wrap page-head">
+  <a class="crumb" href="../projects.html">← 專案</a>
+  <p class="note">行動通訊實務競賽・決賽入圍・<span class="num">2026</span></p>
+  <h1>5G-V2X 路口大車右轉預警與 3D 儀表板</h1>
+  <p class="lead">大車右轉時，內側有駕駛看不到的區域。這是五人隊的參賽作品，我主導開發：路側 MEC 在大車進彎前預警機車和大車，3D 儀表板畫出內輪差的掃掠範圍。</p>
+  <ul class="tags"><li><code>SUMO</code></li><li><code>free5GC</code></li><li><code>UERANSIM</code></li><li><code>OAI-MEP</code></li><li><code>Three.js</code></li></ul>
+</div>
+
+<div class="wrap stack-lg">
+  <section aria-labelledby="clip">
+    <div class="sec-head"><h2 id="clip">對照影片</h2></div>
+    <figure class="clip">
+      <div class="v2x-player">
+        <video muted playsinline controls preload="none" width="1280" height="720" poster="../assets/video/v2x-compare-poster.jpg" aria-label="3D 路口模擬的基準情境與路側預警對照影片">
+          <source src="../assets/video/v2x-compare.mp4" type="video/mp4">
+        </video>
+        <button class="btn" type="button" hidden><span aria-hidden="true">▶</span> 播放對照・約 30 秒</button>
+      </div>
+      <figcaption>左側是基準情境，機車進入大車右轉的掃掠區。右側有路側預警，大車停等，機車直行通過。</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="arch">
+    <div class="sec-head"><h2 id="arch">資料怎麼流動</h2></div>
+    <figure class="diagram">
+      <svg class="d-wide" viewBox="0 0 760 318" role="img" aria-labelledby="v2xw-t v2xw-d">
+  <title id="v2xw-t">5G-V2X 預警系統的資料流</title>
+  <desc id="v2xw-d">SUMO 路口模擬的車輛資料，由 UERANSIM 經 free5GC 核心網送到 OAI-MEP 邊緣平台；MEC 判斷後把警告回傳給車輛，同時 3D 儀表板只讀 MEC 狀態，並依 SUMO 匯出的 net.json 重建路口。</desc>
+  <defs><marker id="v2xw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="v2xw-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="v2xw-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-zone" x="200" y="12" width="546" height="108"/>
+  <text class="dg-z" x="212" y="31">5G 平台（虛擬機）</text>
+  <rect class="dg-box" x="26" y="42" width="150" height="62"/>
+  <text class="dg-t dg-tm" x="101" y="60">SUMO</text>
+  <text class="dg-s" x="101" y="76">路口交通模擬</text>
+  <text class="dg-s" x="101" y="93">車輛、號誌、路網</text>
+  <rect class="dg-box" x="212" y="42" width="150" height="62"/>
+  <text class="dg-t dg-tm" x="287" y="68.5">UERANSIM</text>
+  <text class="dg-s" x="287" y="84.5">UE 逐車上報</text>
+  <rect class="dg-box" x="398" y="42" width="150" height="62"/>
+  <text class="dg-t dg-tm" x="473" y="68.5">free5GC</text>
+  <text class="dg-s" x="473" y="84.5">5G 核心網、UPF</text>
+  <rect class="dg-box dg-hot" x="584" y="42" width="150" height="62"/>
+  <text class="dg-t dg-tm" x="659" y="60">OAI-MEP</text>
+  <text class="dg-s" x="659" y="76">邊緣 MEC</text>
+  <text class="dg-s" x="659" y="93">判斷風險、發警告</text>
+  <path class="dg-line" d="M177 73 H211" marker-end="url(#v2xw-ar)"/>
+  <path class="dg-line" d="M363 73 H397" marker-end="url(#v2xw-ar)"/>
+  <path class="dg-line" d="M549 73 H583" marker-end="url(#v2xw-ar)"/>
+  <path class="dg-back" d="M620 105 V160 H140 V106" marker-end="url(#v2xw-ar-b)"/>
+  <text class="dg-b" x="380" y="152">個別警告回傳：大車煞停、車輛著色</text>
+  <rect class="dg-box" x="26" y="228" width="150" height="62"/>
+  <text class="dg-t dg-tm" x="101" y="254.5">net.json</text>
+  <text class="dg-s" x="101" y="270.5">SUMO 匯出的路網</text>
+  <rect class="dg-box dg-hot" x="250" y="228" width="250" height="62"/>
+  <text class="dg-t" x="375" y="246">3D 路口儀表板</text>
+  <text class="dg-s" x="375" y="262">Three.js 重建路口</text>
+  <text class="dg-s" x="375" y="279">車輛、號誌、掃掠區、警示</text>
+  <rect class="dg-box" x="540" y="228" width="194" height="62"/>
+  <text class="dg-t" x="637" y="254.5">平面圖備援</text>
+  <text class="dg-s" x="637" y="270.5">無 WebGL 時改顯示</text>
+  <path class="dg-line" d="M62 105 V227" marker-end="url(#v2xw-ar)"/>
+  <path class="dg-line" d="M177 259 H249" marker-end="url(#v2xw-ar)"/>
+  <path class="dg-line" d="M500 259 H539" marker-end="url(#v2xw-ar)"/>
+  <path class="dg-line" d="M700 105 V196 H375 V227" marker-end="url(#v2xw-ar)"/>
+  <text class="dg-s dg-id dg-r" x="682" y="186">只讀 /state、/events</text>
+  <text class="dg-s dg-r" x="54" y="190">匯出</text>
+</svg>
+      <svg class="d-tall" viewBox="0 0 320 560" role="img" aria-labelledby="v2xt-t v2xt-d">
+  <title id="v2xt-t">5G-V2X 預警系統的資料流</title>
+  <desc id="v2xt-d">SUMO 路口模擬的車輛資料，由 UERANSIM 經 free5GC 核心網送到 OAI-MEP 邊緣平台；MEC 判斷後把警告回傳給車輛，3D 儀表板只讀 MEC 狀態，並依 SUMO 匯出的 net.json 重建路口。</desc>
+  <defs><marker id="v2xt-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="v2xt-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="v2xt-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="60" y="10" width="200" height="62"/>
+  <text class="dg-t dg-tm" x="160" y="28">SUMO</text>
+  <text class="dg-s" x="160" y="44">路口交通模擬</text>
+  <text class="dg-s" x="160" y="61">接收警告：煞停、著色</text>
+  <rect class="dg-zone" x="14" y="96" width="292" height="262"/>
+  <text class="dg-z" x="26" y="115">5G 平台（虛擬機）</text>
+  <rect class="dg-box" x="60" y="122" width="200" height="54"/>
+  <text class="dg-t dg-tm" x="160" y="144.5">UERANSIM</text>
+  <text class="dg-s" x="160" y="160.5">UE 逐車上報</text>
+  <rect class="dg-box" x="60" y="206" width="200" height="54"/>
+  <text class="dg-t dg-tm" x="160" y="228.5">free5GC</text>
+  <text class="dg-s" x="160" y="244.5">5G 核心網、UPF</text>
+  <rect class="dg-box dg-hot" x="60" y="290" width="200" height="54"/>
+  <text class="dg-t dg-tm" x="160" y="312.5">OAI-MEP</text>
+  <text class="dg-s" x="160" y="328.5">邊緣 MEC：判斷、發警告</text>
+  <path class="dg-line" d="M160 72 V121" marker-end="url(#v2xt-ar)"/>
+  <path class="dg-line" d="M160 176 V205" marker-end="url(#v2xt-ar)"/>
+  <path class="dg-line" d="M160 260 V289" marker-end="url(#v2xt-ar)"/>
+  <path class="dg-back" d="M261 317 H290 V41 H261" marker-end="url(#v2xt-ar-b)"/>
+  <path class="dg-line" d="M160 345 V401" marker-end="url(#v2xt-ar)"/>
+  <text class="dg-s dg-id dg-l" x="168" y="380">只讀 /state、/events</text>
+  <rect class="dg-box dg-hot" x="30" y="402" width="260" height="70"/>
+  <text class="dg-t" x="160" y="424">3D 路口儀表板</text>
+  <text class="dg-s" x="160" y="440">Three.js 依 SUMO 的 net.json</text>
+  <text class="dg-s" x="160" y="457">重建路口與掃掠區、警示</text>
+  <path class="dg-line" d="M160 473 V503" marker-end="url(#v2xt-ar)"/>
+  <rect class="dg-box" x="30" y="504" width="260" height="44"/>
+  <text class="dg-t" x="160" y="531">無 WebGL 時改顯示平面圖</text>
+</svg>
+    </figure>
+    <dl class="kv">
+      <div><dt>模擬</dt><dd>SUMO 跑路口的車流和號誌；每輛車的位置、速度和航向由 UERANSIM 的 UE 逐車上報。</dd></div>
+      <div><dt>5G 與 MEC</dt><dd>上報經 free5GC 核心網到 OAI-MEP 的邊緣預警程式。MEC 判斷大車和機車的風險，把個別警告回傳，大車依警告在停止線前煞停，車輛依等級著色。</dd></div>
+      <div><dt>儀表板</dt><dd>3D 儀表板只讀 MEC 的狀態，不會影響上報。Three.js 依 SUMO 匯出的 <code>net.json</code> 重建路口，顯示車輛、號誌、掃掠區和警示等級；瀏覽器沒有 WebGL 時改顯示平面圖。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="sweep">
+    <div class="sec-head"><h2 id="sweep">內輪差掃掠區怎麼畫</h2></div>
+    <div class="split">
+      <div class="stack">
+        <p>聯結車右轉時，曳引車和半拖車各自走不同的軌跡，拖車的內側車身會比車頭更靠近彎內。車輛上報兩節車身的航向、第五輪銷和半拖車軸的位置，MEC 用它們算出掃掠區。</p>
+        <p>掃掠區是大車現在、加上依車速往前推約 1 秒後，兩節車身內側半邊的凸包。機車在或即將進入這個區域時，MEC 就發出警告；3D 儀表板用同一組資料把它畫在路面上。</p>
+      </div>
+      <figure class="diagram">
+        <svg class="d-sq" viewBox="0 0 300 236" role="img" aria-labelledby="sweep-t sweep-d">
+  <title id="sweep-t">大車右轉時的內輪差掃掠區示意</title>
+  <desc id="sweep-d">俯視圖：聯結車（曳引車加半拖車）由左向右進路口後右轉。灰色虛線是前一刻的車身，實線是現在的車身；淺藍色區域是現在和約 1 秒後車身內側半邊的凸包，也就是掃掠區。一台機車在區域內側，會被判為危險。</desc>
+  <defs><marker id="sweep-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="sweep-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="sweep-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <path class="dg-dim" d="M4.0 64.0 H90.0 A138.0 138.0 0 0 1 228.0 202.0 V232.0"/>
+  <path class="dg-dim" d="M4.0 124.0 H90.0 A78.0 78.0 0 0 1 168.0 202.0 V232.0"/>
+  <path class="dg-line dg-dash" d="M4.0 94.0 H90.0 A108.0 108.0 0 0 1 198.0 202.0 V232.0"/>
+  <polygon class="dg-hullfill" points="70.2,109.4 72.3,98.3 131.4,107.4 140.8,111.6 174.5,129.9 193.6,161.4 185.5,169.3"/>
+  <polygon class="dg-ghost" points="21.9,82.9 91.7,84.3 91.2,106.8 21.5,105.4"/>
+  <polygon class="dg-ghost" points="82.2,83.5 130.6,88.1 128.5,110.5 80.1,105.9"/>
+  <polygon class="dg-body" points="74.4,87.3 142.9,100.6 138.6,122.7 70.2,109.4"/>
+  <polygon class="dg-body" points="136.6,97.5 179.7,119.9 169.3,139.9 126.2,117.4"/>
+  <circle class="dg-dot" cx="138.6" cy="111.2" r="2.6"/>
+  <polygon class="dg-rider" points="98.7,122.9 116.7,123.4 116.5,130.6 98.5,130.1"/>
+  <path class="dg-dim" d="M155.3 115.9 L195.3 20.0"/>
+  <text class="dg-s dg-l" x="199.3" y="24.0">曳引車</text>
+  <path class="dg-dim" d="M89.8 97.6 L69.8 20.0"/>
+  <text class="dg-s dg-l" x="73.8" y="24.0">半拖車</text>
+  <path class="dg-dim" d="M138.6 109.2 L134.6 54.0"/>
+  <text class="dg-s dg-l" x="138.6" y="58.0">第五輪銷</text>
+  <path class="dg-dim" d="M107.6 126.7 L115.6 196.7"/>
+  <text class="dg-s dg-l" x="119.6" y="200.7">機車</text>
+  <path class="dg-dim" d="M28.0 106.2 L18.0 140.2"/>
+  <text class="dg-s dg-l" x="22.0" y="144.2">前一刻</text>
+  <path class="dg-dim" d="M181.6 153.4 L195.6 191.4"/>
+  <text class="dg-s dg-l" x="199.6" y="195.4">掃掠區</text>
+</svg>
+        <figcaption>右轉時的掃掠區示意（俯視）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="res">
+    <div class="sec-head"><h2 id="res">20 組隨機情境的結果</h2></div>
+    <div class="split">
+      <div class="stack">
+        <p>同一個路口跑 20 組隨機情境，數有幾組大車的拖車和機車車身重疊。沒有預警時是 8 組，加上路側 MEC 預警後是 0 組。</p>
+        <p>代價是大車在停止線前多等約 11.6 秒，等機車先通過。</p>
+      </div>
+      <div class="stack">
+        <h3 id="overlap">車身重疊的情境數（共 20 組）</h3>
+        <ul class="bars" aria-labelledby="overlap">
+          <li><span class="name">沒有預警</span><span class="track"><span class="fill" style="--v:.4"></span></span><span class="v num">8</span></li>
+          <li class="pick"><span class="name">路側 MEC 預警</span><span class="track"><span class="fill" style="--v:0"></span></span><span class="v num">0</span></li>
+        </ul>
+        <div class="measure"><p class="val">11.6 <small>秒</small></p><p class="cap">大車在停止線前多等的時間</p></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="其他專案">
+    <a href="../projects.html">← 全部專案</a>
+    <a href="inventor.html">Inventor 3D 建模 →</a>
+  </nav>
+</div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="note">賀震・臺科大不分系學士班（分流資訊工程系）</p>
+    <p class="foot-links">
+      <a href="mailto:B11430207@mail.ntust.edu.tw">B11430207@mail.ntust.edu.tw</a>
+      <a href="https://github.com/hezhen0816" rel="noopener">github.com/hezhen0816</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

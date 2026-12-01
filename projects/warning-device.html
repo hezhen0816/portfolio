@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角警示牌預警裝置｜賀震</title>
+<meta name="description" content="物聯網導論三人專題：用手機遙控的三角警示牌，ESP32-CAM 以 Wi-Fi 回傳前方影像，L298N 驅動馬達，三個 LED 燈環警示。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三角警示牌預警裝置｜賀震">
+<meta property="og:description" content="物聯網導論三人專題：用手機遙控的三角警示牌，ESP32-CAM 以 Wi-Fi 回傳前方影像，L298N 驅動馬達，三個 LED 燈環警示。">
+<meta property="og:url" content="https://hezhen0816.github.io/portfolio/projects/warning-device.html">
+<meta property="og:image" content="https://hezhen0816.github.io/portfolio/assets/img/projects/warning-device-front.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/sections.css">
+<script src="../assets/js/motion.js"></script>
+<script src="../assets/js/gallery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">賀震 <span class="note">臺科大資工・大二</span></a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <ul>
+        <li><a href="../index.html">首頁</a></li>
+        <li><a href="../projects.html" aria-current="page">專案</a></li>
+        <li><a href="../experience.html">經歷</a></li>
+        <li><a href="../index.html#contact">聯絡</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<div class="wrap page-head">
+  <a class="crumb" href="../projects.html">← 專案</a>
+  <p class="note">物聯網導論課堂專題・三人一組</p>
+  <h1>三角警示牌預警裝置</h1>
+  <p class="lead">車子在路上拋錨時，駕駛下車放三角警示牌可能被後方來車撞到。我們做了一個能用手機遙控移動的警示牌，ESP32-CAM 透過 Wi-Fi 把前方畫面傳回手機，警示牌上有三個 LED 燈環。</p>
+  <ul class="tags"><li><code>ESP32-CAM</code></li><li><code>Wi-Fi</code> 影像串流</li><li><code>L298N</code></li><li><code>3D</code> 列印</li></ul>
+</div>
+
+<div class="wrap stack-lg">
+  <section aria-labelledby="arch">
+    <div class="sec-head"><h2 id="arch">訊號怎麼走</h2></div>
+    <figure class="diagram">
+      <svg class="d-wide" viewBox="0 0 760 300" role="img" aria-labelledby="warw-t warw-d">
+  <title id="warw-t">三角警示牌預警裝置的系統架構</title>
+  <desc id="warw-d">手機控制介面經 Wi-Fi 把遙控指令送到 ESP32-CAM，ESP32-CAM 把前方影像經 Wi-Fi 回傳到手機。ESP32-CAM 輸出控制訊號給 L298N 馬達驅動模組，帶動兩顆馬達；警示牌上另有三個 LED 燈環。模組之間要共地。</desc>
+  <defs><marker id="warw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="warw-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="warw-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="26" y="68" width="176" height="110"/>
+  <text class="dg-t" x="114" y="101.5">手機控制介面</text>
+  <text class="dg-s" x="114" y="117.5">看前方影像</text>
+  <text class="dg-s" x="114" y="134.5">前進、後退</text>
+  <text class="dg-s" x="114" y="151.5">左轉、右轉</text>
+  <rect class="dg-zone" x="250" y="14" width="490" height="272"/>
+  <text class="dg-z" x="262" y="34">警示牌本體</text>
+  <rect class="dg-box dg-hot" x="280" y="60" width="170" height="64"/>
+  <text class="dg-t dg-tm" x="365" y="87.5">ESP32-CAM</text>
+  <text class="dg-s" x="365" y="103.5">Wi-Fi、影像、控制</text>
+  <rect class="dg-box" x="280" y="196" width="170" height="64"/>
+  <text class="dg-t dg-tm" x="365" y="223.5">L298N</text>
+  <text class="dg-s" x="365" y="239.5">馬達驅動模組</text>
+  <rect class="dg-box" x="520" y="196" width="190" height="64"/>
+  <text class="dg-t" x="615" y="223.5">兩顆馬達</text>
+  <text class="dg-s" x="615" y="239.5">車輪底盤</text>
+  <rect class="dg-box" x="520" y="60" width="190" height="64"/>
+  <text class="dg-t" x="615" y="87.5">三個 LED 燈環</text>
+  <text class="dg-s" x="615" y="103.5">警示燈</text>
+  <path class="dg-line" d="M203 84 H279" marker-end="url(#warw-ar)"/>
+  <text class="dg-s" x="241" y="76">遙控指令</text>
+  <path class="dg-back" d="M279 108 H204" marker-end="url(#warw-ar-b)"/>
+  <text class="dg-b" x="241" y="126">前方影像</text>
+  <path class="dg-line" d="M380 125 V195" marker-end="url(#warw-ar)"/>
+  <text class="dg-s dg-l" x="388" y="164">控制訊號</text>
+  <path class="dg-line" d="M451 228 H519" marker-end="url(#warw-ar)"/>
+  <path class="dg-line dg-dash" d="M304 125 V195"/>
+  <text class="dg-s dg-id dg-r" x="298" y="164">GND</text>
+</svg>
+      <svg class="d-tall" viewBox="0 0 320 488" role="img" aria-labelledby="wart-t wart-d">
+  <title id="wart-t">三角警示牌預警裝置的系統架構</title>
+  <desc id="wart-d">手機控制介面經 Wi-Fi 把遙控指令送到 ESP32-CAM，ESP32-CAM 把前方影像經 Wi-Fi 回傳到手機。ESP32-CAM 輸出控制訊號給 L298N 馬達驅動模組，帶動兩顆馬達；警示牌上另有三個 LED 燈環。模組之間要共地。</desc>
+  <defs><marker id="wart-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="wart-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="wart-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="14" y="10" width="292" height="66"/>
+  <text class="dg-t" x="160" y="38.5">手機控制介面</text>
+  <text class="dg-s" x="160" y="54.5">看前方影像、前進後退、左轉右轉</text>
+  <rect class="dg-zone" x="8" y="118" width="304" height="364"/>
+  <text class="dg-z" x="214" y="138">警示牌本體</text>
+  <path class="dg-line" d="M56 77 V160" marker-end="url(#wart-ar)"/>
+  <text class="dg-s dg-r" x="48" y="100">遙控指令</text>
+  <path class="dg-back" d="M120 160 V78" marker-end="url(#wart-ar-b)"/>
+  <text class="dg-b dg-l" x="128" y="100">前方影像</text>
+  <rect class="dg-box dg-hot" x="24" y="161" width="152" height="64"/>
+  <text class="dg-t dg-tm" x="100" y="188.5">ESP32-CAM</text>
+  <text class="dg-s" x="100" y="204.5">Wi-Fi、影像、控制</text>
+  <rect class="dg-box" x="190" y="161" width="108" height="64"/>
+  <text class="dg-t" x="244" y="188.5">三個 LED</text>
+  <text class="dg-s" x="244" y="204.5">燈環</text>
+  <path class="dg-line" d="M100 226 V291" marker-end="url(#wart-ar)"/>
+  <text class="dg-s dg-l" x="108" y="264">控制訊號</text>
+  <path class="dg-line dg-dash" d="M44 226 V291"/>
+  <text class="dg-s dg-id dg-r" x="38" y="264">GND</text>
+  <rect class="dg-box" x="24" y="292" width="152" height="64"/>
+  <text class="dg-t dg-tm" x="100" y="319.5">L298N</text>
+  <text class="dg-s" x="100" y="335.5">馬達驅動模組</text>
+  <path class="dg-line" d="M100 357 V397" marker-end="url(#wart-ar)"/>
+  <rect class="dg-box" x="24" y="398" width="152" height="64"/>
+  <text class="dg-t" x="100" y="425.5">兩顆馬達</text>
+  <text class="dg-s" x="100" y="441.5">車輪底盤</text>
+  <text class="dg-s dg-l" x="190" y="264">共地：各模組</text>
+  <text class="dg-s dg-l" x="190" y="280">共用同一條 GND</text>
+</svg>
+    </figure>
+    <dl class="kv">
+      <div><dt>手機</dt><dd>控制介面接近遙控器：上方是前方即時影像，下方是前進、後退、左轉、右轉按鈕。</dd></div>
+      <div><dt>警示牌</dt><dd>ESP32-CAM 收到指令後，控制 L298N 驅動左右兩顆馬達；警示牌上另有三個 LED 燈環，提高夜間和雨天的辨識度。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="photos">
+    <div class="sec-head"><h2 id="photos">實物</h2></div>
+    <div class="phones photos pair" data-gallery>
+      <figure><button type="button" class="zoom" data-full="../assets/img/projects/warning-device-front.webp" aria-label="放大照片"><img src="../assets/img/projects/warning-device-front.webp" width="900" height="1200" alt="三角警示牌預警裝置正面：灰色三角支架，三個角各有一圈 LED 燈環，中間麵包板上是 ESP32-CAM，底部有兩個灰色夾具" loading="lazy"></button><figcaption>正面：三角支架、LED 燈環與 ESP32-CAM</figcaption></figure>
+      <figure><button type="button" class="zoom" data-full="../assets/img/projects/warning-device-chassis.webp" aria-label="放大照片"><img src="../assets/img/projects/warning-device-chassis.webp" width="900" height="1200" alt="三角警示牌預警裝置背面：壓克力車輪底盤上有電池盒、紅色 L298N 馬達驅動板與麵包板，三角支架立在底盤前方" loading="lazy"></button><figcaption>背面：車輪底盤、L298N 馬達驅動與電池盒</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="mine">
+    <div class="sec-head"><h2 id="mine">我負責的部分</h2></div>
+    <ul class="dots stack">
+      <li>3D 建模與列印：部分結構。</li>
+      <li>電路組裝：ESP32-CAM、L298N、馬達、LED 燈環和電池。</li>
+      <li>手機控制介面。</li>
+    </ul>
+    <p style="margin-top:16px">測試時馬達反應不正常，我跟 AI 一起查，發現模組沒有共地。</p>
+  </section>
+
+  <nav class="pager" aria-label="其他專案">
+    <a href="lecture-tool.html">← 上課紀錄工具</a>
+    <a href="optometry.html">驗光國考錯題本 →</a>
+  </nav>
+</div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="note">賀震・臺科大不分系學士班（分流資訊工程系）</p>
+    <p class="foot-links">
+      <a href="mailto:B11430207@mail.ntust.edu.tw">B11430207@mail.ntust.edu.tw</a>
+      <a href="https://github.com/hezhen0816" rel="noopener">github.com/hezhen0816</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

@@ -44,42 +44,64 @@
   <section aria-labelledby="arch">
     <div class="sec-head"><h2 id="arch">從畫面到操作</h2></div>
     <figure class="diagram">
-      <svg class="d-wide" viewBox="0 0 680 120" role="img" aria-labelledby="game-flow-wide">
-        <title id="game-flow-wide">畫面辨識 → 結構化狀態 → 語言模型決策 → MCP 操作遊戲</title>
-        <defs>
-          <marker id="game-arrow-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#141a21"/></marker>
-        </defs>
-        <rect class="dg-box" x="10" y="28" width="146" height="64"/>
-        <text class="dg-t" x="83" y="55">畫面辨識</text>
-        <text class="dg-s" x="83" y="75">頭像、階段、格子</text>
-        <rect class="dg-box" x="182" y="28" width="128" height="64"/>
-        <text class="dg-t" x="246" y="65">結構化狀態</text>
-        <rect class="dg-box" x="336" y="28" width="146" height="64"/>
-        <text class="dg-t" x="409" y="65">語言模型決策</text>
-        <rect class="dg-box" x="508" y="28" width="162" height="64"/>
-        <text class="dg-t" x="589" y="65">MCP 操作遊戲</text>
-        <path class="dg-line" d="M156 60 H181" marker-end="url(#game-arrow-wide)"/>
-        <path class="dg-line" d="M310 60 H335" marker-end="url(#game-arrow-wide)"/>
-        <path class="dg-line" d="M482 60 H507" marker-end="url(#game-arrow-wide)"/>
-      </svg>
-      <svg class="d-tall" viewBox="0 0 300 310" role="img" aria-labelledby="game-flow-tall">
-        <title id="game-flow-tall">畫面辨識 → 結構化狀態 → 語言模型決策 → MCP 操作遊戲</title>
-        <defs>
-          <marker id="game-arrow-tall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#141a21"/></marker>
-        </defs>
-        <rect class="dg-box" x="50" y="10" width="200" height="58"/>
-        <text class="dg-t" x="150" y="36">畫面辨識</text>
-        <text class="dg-s" x="150" y="55">頭像、階段、格子</text>
-        <rect class="dg-box" x="50" y="88" width="200" height="50"/>
-        <text class="dg-t" x="150" y="118">結構化狀態</text>
-        <rect class="dg-box" x="50" y="158" width="200" height="50"/>
-        <text class="dg-t" x="150" y="188">語言模型決策</text>
-        <rect class="dg-box" x="50" y="228" width="200" height="50"/>
-        <text class="dg-t" x="150" y="258">MCP 操作遊戲</text>
-        <path class="dg-line" d="M150 68 V87" marker-end="url(#game-arrow-tall)"/>
-        <path class="dg-line" d="M150 138 V157" marker-end="url(#game-arrow-tall)"/>
-        <path class="dg-line" d="M150 208 V227" marker-end="url(#game-arrow-tall)"/>
-      </svg>
+      <svg class="d-wide" viewBox="0 0 760 236" role="img" aria-labelledby="gamew-t gamew-d">
+  <title id="gamew-t">遊戲畫面辨識代理的流程</title>
+  <desc id="gamew-d">遊戲畫面先由畫面辨識分出頭像、階段和格子，整理成結構化狀態，交給語言模型決策，再用 MCP 操作遊戲；操作後畫面改變，下一回合再辨識。辨識時保留影格供離線重放，並記錄每局花費和回合數。</desc>
+  <defs><marker id="gamew-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="gamew-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="gamew-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="14" y="90" width="100" height="62"/>
+  <text class="dg-t" x="64" y="126">遊戲畫面</text>
+  <rect class="dg-box dg-hot" x="144" y="90" width="136" height="62"/>
+  <text class="dg-t" x="212" y="116.5">畫面辨識</text>
+  <text class="dg-s" x="212" y="132.5">頭像、階段、格子</text>
+  <rect class="dg-box" x="310" y="90" width="120" height="62"/>
+  <text class="dg-t" x="370" y="126">結構化狀態</text>
+  <rect class="dg-box" x="460" y="90" width="136" height="62"/>
+  <text class="dg-t" x="528" y="126">語言模型決策</text>
+  <rect class="dg-box" x="626" y="90" width="120" height="62"/>
+  <text class="dg-t" x="686" y="126">MCP 操作遊戲</text>
+  <path class="dg-line" d="M115 121 H143" marker-end="url(#gamew-ar)"/>
+  <path class="dg-line" d="M281 121 H309" marker-end="url(#gamew-ar)"/>
+  <path class="dg-line" d="M431 121 H459" marker-end="url(#gamew-ar)"/>
+  <path class="dg-line" d="M597 121 H625" marker-end="url(#gamew-ar)"/>
+  <path class="dg-back" d="M686 153 V196 H64 V154" marker-end="url(#gamew-ar-b)"/>
+  <text class="dg-b" x="375" y="188">操作後畫面改變，下一回合再辨識</text>
+  <rect class="dg-box dg-dashed" x="144" y="10" width="136" height="46"/>
+  <text class="dg-t" x="212" y="38">離線影格重放</text>
+  <path class="dg-line dg-dash" d="M212 89 V57" marker-end="url(#gamew-ar)"/>
+  <rect class="dg-box dg-dashed" x="460" y="10" width="136" height="46"/>
+  <text class="dg-t" x="528" y="38">每局花費、回合數</text>
+  <path class="dg-line dg-dash" d="M528 89 V57" marker-end="url(#gamew-ar)"/>
+</svg>
+      <svg class="d-tall" viewBox="0 0 300 440" role="img" aria-labelledby="gamet-t gamet-d">
+  <title id="gamet-t">遊戲畫面辨識代理的流程</title>
+  <desc id="gamet-d">遊戲畫面先由畫面辨識分出頭像、階段和格子，整理成結構化狀態，交給語言模型決策，再用 MCP 操作遊戲；操作後畫面改變，下一回合再辨識。辨識時保留影格供離線重放，並記錄每局花費和回合數。</desc>
+  <defs><marker id="gamet-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker><marker id="gamet-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="dg-mk dg-mk-b" d="M0 1 L9 5 L0 9"/></marker><marker id="gamet-ar-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="dg-mk" d="M0 1 L9 5 L0 9"/></marker></defs>
+  <rect class="dg-box" x="20" y="10" width="170" height="52"/>
+  <text class="dg-t" x="105" y="41">遊戲畫面</text>
+  <rect class="dg-box dg-hot" x="20" y="84" width="170" height="52"/>
+  <text class="dg-t" x="105" y="105.5">畫面辨識</text>
+  <text class="dg-s" x="105" y="121.5">頭像、階段、格子</text>
+  <rect class="dg-box" x="20" y="158" width="170" height="52"/>
+  <text class="dg-t" x="105" y="189">結構化狀態</text>
+  <rect class="dg-box" x="20" y="232" width="170" height="52"/>
+  <text class="dg-t" x="105" y="263">語言模型決策</text>
+  <rect class="dg-box" x="20" y="306" width="170" height="52"/>
+  <text class="dg-t" x="105" y="337">MCP 操作遊戲</text>
+  <path class="dg-line" d="M105 63 V83" marker-end="url(#gamet-ar)"/>
+  <path class="dg-line" d="M105 137 V157" marker-end="url(#gamet-ar)"/>
+  <path class="dg-line" d="M105 211 V231" marker-end="url(#gamet-ar)"/>
+  <path class="dg-line" d="M105 285 V305" marker-end="url(#gamet-ar)"/>
+  <path class="dg-back" d="M191 332 H280 V36 H191" marker-end="url(#gamet-ar-b)"/>
+  <text class="dg-b dg-l" x="206" y="180">下一回合</text>
+  <text class="dg-b dg-l" x="206" y="198">再辨識</text>
+  <rect class="dg-zone" x="10" y="376" width="280" height="62"/>
+  <text class="dg-z" x="20" y="391">輔助紀錄</text>
+  <rect class="dg-box dg-dashed" x="20" y="394" width="125" height="36"/>
+  <text class="dg-t" x="82.5" y="417">離線影格重放</text>
+  <rect class="dg-box dg-dashed" x="155" y="394" width="125" height="36"/>
+  <text class="dg-t" x="217.5" y="417">花費、回合數</text>
+</svg>
+      <figcaption>畫面辨識把頭像、階段和格子整理成狀態；每回合操作完再回到畫面。</figcaption>
     </figure>
   </section>
 
@@ -93,11 +115,17 @@
 
   <section aria-labelledby="ocr">
     <div class="sec-head"><h2 id="ocr">排查 OCR 變慢的原因</h2></div>
-    <p>我發現排程啟動的代理跑在「低於正常」的優先順序，還受到 Windows 11 EcoQoS 節流。啟動時改用正常優先順序並關掉節流後，同一套 OCR 做全畫面辨識，從 18～25 秒降到 0.47 秒。</p>
+    <div class="stack">
+      <p>我發現排程啟動的代理跑在「低於正常」的優先順序，還受到 Windows 11 EcoQoS 節流。啟動時改用正常優先順序並關掉節流後，同一套 OCR 做全畫面辨識，從 18～25 秒降到 0.47 秒。</p>
+      <div class="ba" role="group" aria-label="全畫面 OCR 耗時">
+        <div class="before"><span class="note">調整前</span><span class="track"><span class="fill" style="--v:1"></span><span class="num">18～25 秒</span></span></div>
+        <div class="after"><span class="note">調整後</span><span class="track"><span class="fill" style="--v:.0188"></span><span class="num">0.47 秒</span></span></div>
+      </div>
+    </div>
   </section>
 
   <nav class="pager" aria-label="其他專案">
-    <a href="../projects.html">← 全部專案</a>
+    <a href="inventor.html">← Inventor 3D 建模</a>
     <a href="internal-systems.html">公司內部系統 →</a>
   </nav>
 </div>
