@@ -132,15 +132,13 @@
 #cat-tools .shot { max-width: 420px; }
 .pgrid .card .duo-shots { max-width: none; margin-top: 4px; }
 
-/* 其他: two cards with screenshots side by side (rows aligned), text-only card spans below */
-.other-shots > #cat-backend { grid-column: 1 / -1; }
+/* 其他: two cards with screenshots side by side (rows aligned) */
 @media (min-width: 720px) {
   .other-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @supports (grid-template-rows: subgrid) {
     .other-shots { row-gap: 0; }
-    .other-shots > .card:not(#cat-backend) { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
-    .other-shots > .card:not(#cat-backend) > .tags { margin-top: 0; align-self: end; }
-    .other-shots > #cat-backend { margin-top: 20px; }
+    .other-shots > .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
+    .other-shots > .card > .tags { margin-top: 0; align-self: end; }
     .other-shots .duo-shots { align-self: stretch; grid-template-rows: 1fr; }
     .other-shots #cat-comp .shot img { aspect-ratio: 2.4; object-fit: cover; object-position: top; }
   }
